@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#33202a"/><stop offset="1" stop-color="#141118"/></linearGradient><clipPath id="c"><rect width="128" height="128" rx="28"/></clipPath></defs>
+<g clip-path="url(#c)"><rect width="128" height="128" fill="url(#g)"/><circle cx="112" cy="8" r="42" fill="#ffffff" opacity=".07"/><circle cx="8" cy="122" r="34" fill="#000000" opacity=".18"/>
+<path d="M16 82c14-2 24-7 34-17l9-9c3-3 8-4 12-1l9 6c8 5 17 8 27 9 5 1 8 4 8 9v7H16z" fill="#ff6b4a"/>
+<path d="M50 65l9-9c3-3 8-4 12-1l7 5-15 12z" fill="#ffc53d"/>
+<path d="M16 86h99v10c0 5-4 8-9 8H25c-5 0-9-3-9-8z" fill="#f3efe6"/>
+<path d="M20 94h91" stroke="#4ade9e" stroke-width="5"/><path d="m58 61 8 7M67 57l8 7M76 61l7 6" stroke="#241a02" stroke-width="4" stroke-linecap="round"/>
+<circle cx="98" cy="30" r="15" fill="#ffc53d"/><path d="M98 21v18M104 25c-2-3-10-3-11 1-1 5 12 3 11 8-1 4-9 4-12 0" fill="none" stroke="#241a02" stroke-width="3.5" stroke-linecap="round"/></g>
+<rect x="1.5" y="1.5" width="125" height="125" rx="27" fill="none" stroke="#ffffff" stroke-opacity=".16" stroke-width="3"/></svg>
