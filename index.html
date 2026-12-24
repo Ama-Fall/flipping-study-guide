@@ -72,6 +72,29 @@ dl div{display:flex;justify-content:space-between;border-bottom:1px dashed var(-
 .word{border-bottom:1px solid var(--border);padding:14px 0}.word h3{color:var(--accent);margin:0;font-size:18px}.word p{margin:3px 0 0;line-height:1.65;font-size:15px;color:#e6e0da}
 @media(min-width:640px){main{padding-left:24px;padding-right:24px}.hero{margin:0 -24px;border-radius:0 0 32px 32px}.heroin{padding:28px}h1{font-size:52px}.rail{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:420px){.times b{font-size:16px}.table div{grid-template-columns:1fr 1fr}.table div span:last-child{grid-column:1/-1}}
+/* Round 10 visual standard: three surface depths + motion discipline. Visual layer only. */
+body{background:radial-gradient(900px 480px at 85% -120px,rgba(255,197,61,.05),transparent 60%),radial-gradient(820px 520px at -10% 30%,rgba(255,107,74,.035),transparent 60%),var(--bg)}
+.prog,.check,.explain,.result,.times div{background-image:linear-gradient(180deg,rgba(255,255,255,.032),rgba(255,255,255,0) 55%);box-shadow:0 8px 22px rgba(0,0,0,.26),inset 0 1px 0 rgba(255,255,255,.035)}
+.choice{transition:border-color .12s ease-out,background-color .12s ease-out,transform .12s ease-out}
+.mod{background-image:linear-gradient(180deg,#2d2539,var(--surface2));box-shadow:inset 3px 0 0 transparent,0 3px 8px rgba(0,0,0,.25);transition:transform .12s ease-out,border-color .12s ease-out,box-shadow .12s ease-out}
+.mod:hover{transform:translateY(-1px)}
+.mod.on{box-shadow:inset 3px 0 0 var(--accent),0 3px 8px rgba(0,0,0,.25)}
+.flash{background-image:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,0) 55%);box-shadow:0 8px 22px rgba(0,0,0,.26),inset 0 1px 0 rgba(255,255,255,.035)}
+.table{box-shadow:inset 0 2px 8px rgba(0,0,0,.4);background:#100d15}
+.mimg{border:1px solid var(--border);box-shadow:0 10px 26px rgba(0,0,0,.32)}
+.bar i{transition:width .28s ease-out}
+.sheet{animation:sheetup .16s ease-out}
+@keyframes sheetup{from{transform:translateY(24px);opacity:.4}to{transform:none;opacity:1}}
+.vin{animation:vin .18s ease-out}
+@keyframes vin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.fbk-r{animation:fbkr .22s ease-out}
+@keyframes fbkr{0%{box-shadow:inset 0 0 0 2px rgba(74,222,158,.55),inset 0 0 26px rgba(74,222,158,.16)}100%{box-shadow:inset 0 0 0 0 rgba(74,222,158,0),inset 0 0 0 rgba(74,222,158,0)}}
+.fbk-w{animation:fbkw .22s ease-out}
+@keyframes fbkw{0%{box-shadow:inset 0 0 0 2px rgba(255,107,74,.55),inset 0 0 26px rgba(255,107,74,.16)}100%{box-shadow:inset 0 0 0 0 rgba(255,107,74,0),inset 0 0 0 rgba(255,107,74,0)}}
+.fbk-t{animation:fbkt .22s ease-out}
+@keyframes fbkt{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.flipfx{animation:flipfx .28s ease-in-out;transform-origin:center top}
+@keyframes flipfx{0%{transform:rotateX(10deg);opacity:.5}100%{transform:none;opacity:1}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 .sound-toggle{margin-left:auto;flex:0 0 auto;min-height:40px;padding:8px 14px;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--text);font-size:13px;font-weight:700;cursor:pointer}.sound-toggle[aria-pressed="false"]{color:var(--dim);opacity:.75}
 </style></head><body><header data-site-logo style="background:#141118;color:#f3efe6;border-bottom:1px solid #ffc53d33;font-family:system-ui,-apple-system,Segoe UI,sans-serif;position:relative;z-index:20"><div style="max-width:768px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:12px"><img src="logo.svg" alt="Flipping Study Guide logo" width="48" height="48" style="width:48px;height:48px;border-radius:11px;display:block;flex:0 0 auto;box-shadow:0 6px 18px #0008"><div style="min-width:0"><div style="font-weight:800;font-size:16px;line-height:1.15;letter-spacing:-.01em">Flipping Study Guide</div><div style="color:#ffc53d;font-size:10px;font-weight:700;letter-spacing:.18em;margin-top:3px">PATHWAY A</div></div><button type="button" id="sound-toggle" class="sound-toggle" aria-pressed="true" aria-label="Sound on. Tap to mute">Sound on</button></div></header>
@@ -797,6 +820,8 @@ function wordList(q){const e=Object.entries(GLOSSARY).filter(([k,d])=>(k+" "+d).
 function words(){return `<section class="sec"><h2>Words</h2><p class="tnum dim small">${Object.keys(GLOSSARY).length} terms, plain definitions. The same words are tappable everywhere in the guide.</p>
  <input id="wsearch" aria-label="Search definitions" placeholder="Search a term, like comps or riba" style="margin-top:16px">
  <div id="wlist" style="margin-top:8px">${wordList("")}</div></section>`;}
+function fx(sel,cls){try{if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;var n=document.querySelector(sel);if(n){n.classList.remove(cls);void n.offsetWidth;n.classList.add(cls);}}catch(e){}}
+function enterFx(){try{if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;var m=document.querySelector("main");if(!m)return;m.classList.remove("vin");void m.offsetWidth;m.classList.add("vin");}catch(e){}}
 function render(scroll){renderNav();$("app").innerHTML=tab==="study"?study():tab==="practice"?practice():tab==="cards"?flashcards():tab==="math"?mathTab():words();
  if(scroll)window.scrollTo(0,0);
  document.querySelectorAll("[data-field]").forEach(i=>i.addEventListener("input",()=>{vals[i.dataset.field]=i.value;$("mresult").innerHTML=mathResult();}));
@@ -855,9 +880,9 @@ updateSoundToggle();
 document.addEventListener("click",e=>{
  const t=e.target.closest(".term");if(t){e.stopPropagation();openDef(KEYS[+t.dataset.term]);return;}
  const el=e.target.closest("[data-tab],[data-mod],[data-go],[data-choice],[data-act],[data-plat]");if(!el)return;
- if(el.dataset.tab){tabScroll[tab]=window.scrollY;tab=el.dataset.tab;render(false);window.scrollTo(0,(tab==="practice"||tab==="cards")?(tabScroll[tab]||0):0);return;}
- if(el.dataset.go){const g=el.dataset.go;if(g==="practice"&&practiceModuleId!==moduleId){practiceModuleId=moduleId;qAt=0;}if(g==="cards"&&cardsModuleId!==moduleId){cardsModuleId=moduleId;cAt=0;flipped=false;}tab=g;render(true);return;}
- if(el.dataset.mod){const id=el.dataset.mod;if(tab==="practice"){if(practiceModuleId!==id){practiceModuleId=id;qAt=0;}}else if(tab==="cards"){if(cardsModuleId!==id){cardsModuleId=id;cAt=0;flipped=false;}}else moduleId=id;render(false);return;}
+ if(el.dataset.tab){tabScroll[tab]=window.scrollY;tab=el.dataset.tab;render(false);enterFx();window.scrollTo(0,(tab==="practice"||tab==="cards")?(tabScroll[tab]||0):0);return;}
+ if(el.dataset.go){const g=el.dataset.go;if(g==="practice"&&practiceModuleId!==moduleId){practiceModuleId=moduleId;qAt=0;}if(g==="cards"&&cardsModuleId!==moduleId){cardsModuleId=moduleId;cAt=0;flipped=false;}tab=g;render(true);enterFx();return;}
+ if(el.dataset.mod){const id=el.dataset.mod;if(tab==="practice"){if(practiceModuleId!==id){practiceModuleId=id;qAt=0;}}else if(tab==="cards"){if(cardsModuleId!==id){cardsModuleId=id;cAt=0;flipped=false;}}else moduleId=id;render(false);enterFx();return;}
  if(el.dataset.plat){platform=el.dataset.plat;render(false);return;}
  if(el.dataset.choice!==undefined){const qs=QUESTIONS.filter(q=>q.module===practiceModuleId),q=qs[qAt],c=choicesFor(q)[+el.dataset.choice];
   if(answers[q.id]&&!hidden[q.id])return; /* already revealed: one cue per answer, like the disabled buttons */
@@ -865,7 +890,7 @@ document.addEventListener("click",e=>{
   answers[q.id]={choice:c.t,correct:c.correct};delete hidden[q.id];
   playSound(c.correct?"correct":"wrong");
   if(!wasDone&&qs.every(x=>answers[x.id]))playSound("finish",.3); /* module fully answered; retrying later does not refire it */
-  render(false);return;}
+  render(false);fx(c.correct?".choice.right":".choice.wrong",c.correct?"fbk-r":"fbk-w");fx(".explain","fbk-t");return;}
  const a=el.dataset.act;
  if(a==="closedef"){$("sheet").innerHTML="";return;}
  if(a==="askreset")confirmReset=true;
@@ -874,11 +899,11 @@ document.addEventListener("click",e=>{
  if(a==="retry"){const q=QUESTIONS.filter(q=>q.module===practiceModuleId)[qAt];hidden[q.id]=true;}
  if(a==="qback")qAt=Math.max(0,qAt-1);
  if(a==="qnext")qAt++;
- if(a==="flip")flipped=!flipped;
+ if(a==="flip"){flipped=!flipped;window.__flipFx=flipped;}
  if(a==="cback"){cAt=Math.max(0,cAt-1);flipped=false;}
  if(a==="cnext"){cAt++;flipped=false;}
  if(a==="again"||a==="known"){const deck=CARDS.filter(c=>c.module===cardsModuleId);cards[deck[cAt].id]=a;if(cAt<deck.length-1)cAt++;flipped=false;}
- render(false);});
+ render(false);if(window.__flipFx){window.__flipFx=false;fx(".flash","flipfx");}});
 document.addEventListener("keydown",e=>{if(e.key!=="Enter"&&e.key!==" ")return;const t=e.target.closest&&e.target.closest(".term,.flash");if(t){e.preventDefault();t.click();}});
 render(false);
 </script></body></html>
